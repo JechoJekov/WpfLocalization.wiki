@@ -46,7 +46,7 @@ The `Loc` extension can be used to localize any dependency or non-dependency pro
 
 ### Data types
 
-The `Loc` extension automatically inspects the type of the localized property and converts the resource value if necessary. Text, images, icons, fonts, brushes, numbers, enums, margins, padding, etc. as well as any type there is 'TypeConverter` for are supported out of the box. For other, non-standard type you can specify an `IValueConverter` or create and register a `TypeConverter`.
+The `Loc` extension automatically inspects the type of the localized property and converts the resource value if necessary. Text, images, icons, fonts, brushes, numbers, enums, margins, padding, etc. as well as any type there is `TypeConverter` for are supported out of the box. For other, non-standard type you can specify an `IValueConverter` or create and register a `TypeConverter`.
 
 ```XAML
 <controls:MyControl CustomProperty="{Loc SomeResource, Converter={...}}"/>
@@ -58,11 +58,79 @@ TypeDescriptor.AddAttributes(typeof(CustomType), new TypeConverterAttribute(type
 
 ### Setting the current culture
 
+The 'Loc' extension makes use of both the `Thread.CurrentCulture` and the `Thread.CurrentUICulture` properties. As in any .NET application `Thread.CurrentCulture` is used to format dates and numbers while `Thread.CurrentUICulture` specifies the culture of the localized resources (i.e. the current language).
+
+**WpfLocalization** supports two ways of setting the culture:
+* Setting the `LocalizationManager.CurrentCulture` and/or `LocalizationManager.CurrentUICulture` properties (in which case all localized properties are updated automatically)
+* Setting `Thread.CurrentCulture` and/or `Thread.CurrentUICulture` and then calling the `LocalizationManager.RefreshValues()` method to update the localized values
+
+Unless you have a specific reason for setting `Thread.CurrentCulture` / `Thread.CurrentUICulture` directly it is recommended to use the `LocalizationManager` properties for simplicity.
+
+```C#
+LocalizationManager.CurrentUICulture = CultureInfo.GetCulture("en-US");
+```
+
+#### Bindings
+
+It is also possible to bind to the `CurrentCulture` and the `CurrentUICulture` properties directly in XAML (e.g. in a `ComboBox`) by using the `LocalizationManager.Cultures` property.
+
+```XAML
+<ComboBox ... IsReadOnly="True" DisplayMemberPath="NativeName" SelectedValue="{Binding Path=CurrentCulture, Source={x:Static LocalizationManager.Cultures}}">
+  <CultureInfo Name="en-US"/>
+  <CultureInfo Name="fr-FR"/>
+  <CultureInfo Name="ru-Ru"/>
+  <CultureInfo Name="bg-BG"/>
+</ComboBox>
+```
+
+The `CultureInfo` extension (`CultureInfoExtension` type) can be used in XAML to obtain a reference to a `CultureInfo` instance (`{CultureInfo en-US}` or `<CultureInfo Name="en-US"/>`).
 
 
-There are two ways to set the current culture: by using the static properties exposed by the `LocalizationManager` type or by setting `Thread.CurrentThread.CurrentUICulture`
+#### Events
+
+The `LocalizationManager.CurrentCultureChanged` and the `LocalizationManager.CurrentUICultureChanged` events can be used in code-behind to get notification when the culture changes. Note that events are raised only when the culture is set by using some of the `LocalizationManager`' properties and not if the culture is set directly on the `Thread`.
+
+```C#
+LocalizationManager.CurrentCulture += ...;
+```
+
+**CAUTION** `LocalizationManager` keeps strong references to event handlers that subscribe to events. Therefore, if you use the events in a window or control you should unsubscribe when the window is closed / the control is disposed in order to avoid memory leaks.
+
 
 ### Bindings
+
+Localizing a binding is as trivial as specifying the binding in the `Loc.Binding` property:
+
+```C#
+<TextBlock Text="{Loc Text_HelloUser, Binding={Binding UserName}}"/>
+```
+
+In the example above the extension will use the `Text_HelloUser` resource value to format the binding's value (the same way the `Binding.StringFormat` property works). For example, if `Text_HelloUser="Hello {0}!"` and `UserName="John"` the result will be `"Hello John!"`.
+
+Multi-bindings are supported as well. For example,
+
+```C#
+  <TextBlock>
+    <TextBlock.Text>
+      <Loc Key="Text_HelloPersonalName">
+        <Binding Path="FirstName"/>
+        <Binding Path="LastName"/>
+      </Loc>
+    </TextBlock.Text>
+  </TextBlock>
+```
+
+If `Text_HelloPersonalName="Hello {0} {1}!"`, `FirstName="John"`, `LastName="Smith"` then the result will be `"Hello John Smith!"`.
+
+It is also possible to simply format a date or a number without any localized text. For example,
+
+```C#
+<TextBlock Text="{Loc Binding={Binding TimeLastChange}}"/>
+```
+```C#
+<TextBlock Text="{Loc StringFormat='{}{0:d}', Binding={Binding BirthDate}}"/>
+```
+
 
 ### Templates
 
