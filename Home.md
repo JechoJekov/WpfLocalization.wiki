@@ -49,14 +49,36 @@ Install the [NuGet](https://www.nuget.org/packages/WpfLocalization) package for 
 
 ### Cheat sheet
 
-Operation | How to
---------- | ------
-Localize text | `<TextBlock Text="{Loc Text_HelloWorld}"/>`
-Localize an image | `<Image Source="{Loc Image_CapitalPhoto}"/>`
-Localize a binding | `<TextBlock Text="{Loc Text_HelloUser, Binding={Binding UserName}}"/>`<br/>`<TextBlock Text="{Loc StringFormat='{}{0:d}', Binding={Binding BirthDate}}"/>`
-Set the culture | `LocalizationManager.CurrentCulture = CultureInfo.GetCulture("en-US");`<br/>`LocalizationManager.CurrentUICulture = CultureInfo.GetCulture("en-US");`
-Reference a resource file in the same assembly | `LocalizationScope.ResourceManager="{LocalResourceManager OtherResources}"` (if located in `Properties`/`My Project`)<br/>`LocalizationScope.ResourceManager="{LocalResourceManager <Namespace>.OtherResources}"` (if located elsewhere)
-Reference a resource file in another assembly | `LocalizationScope.ResourceManager={ResourceManager AssemblyName='SomeAssembly', ResourceFile='SomeAssembly.Properties.SomeResources'}`<br/>`{ResourceManager Type={x:Type resnamespace:SomeResources}}`
+###### Localize text
+```XAML
+<TextBlock Text="{Loc Text_HelloWorld}"/>
+```
+###### Localize an image
+```XAML
+<Image Source="{Loc Image_CapitalPhoto}"/>
+```
+###### Localize a binding
+```XAML
+<TextBlock Text="{Loc Text_HelloUser, Binding={Binding UserName}}"/>
+<TextBlock Text="{Loc StringFormat='{}{0:d}', Binding={Binding BirthDate}}"/>
+```
+###### Set the culture
+```C#
+LocalizationManager.CurrentCulture = CultureInfo.GetCulture("en-US");
+LocalizationManager.CurrentUICulture = CultureInfo.GetCulture("en-US");
+```
+###### Reference a resource file in the same assembly
+```XAML
+<!-- If located in Properties / My Project -->
+<SomeElement ... LocalizationScope.ResourceManager="{LocalResourceManager OtherResources}" ...>
+<!-- If located elsewhere -->
+<SomeElement ... LocalizationScope.ResourceManager="{LocalResourceManager <Namespace>.OtherResources}" ...>
+```
+###### Reference a resource file in another assembly
+```XAML
+<SomeElement ... LocalizationScope.ResourceManager="{ResourceManager AssemblyName='SomeAssembly', ResourceFile='SomeAssembly.Properties.SomeResources'}" ...>
+<SomeElement ... LocalizationScope.ResourceManager="{ResourceManager Type={x:Type resnamespace:SomeResources}}" ...>
+```
 
 <a name="Localization_Basic"/>
 
@@ -197,7 +219,7 @@ can be used to specify a different resource file located in the same or a differ
 The `LocalizationScope` type can be used anywhere in XAML to specify a different resource file to be used for resources.
 
 ```XAML
-<SomeElement ... LocalizationScope.ResourceManager="{LocalResourceManager OtherResources}">
+<SomeElement ... LocalizationScope.ResourceManager="{LocalResourceManager OtherResources}" ...>
 ...
 </SomeElement>
 ```
@@ -206,7 +228,7 @@ The `LocalResourceManager` extension can be used to reference a resource file lo
 extension can be used to reference a resource file located in another assembly.
 
 ```XAML
-<SomeElement ... LocalizationScope.ResourceManager="{ResourceManager AssemblyName='SomeAssembly', ResourceFile='SomeAssembly.Properties.SomeResources'}">
+<SomeElement ... LocalizationScope.ResourceManager="{ResourceManager AssemblyName='SomeAssembly', ResourceFile='SomeAssembly.Properties.SomeResources'}" ...>
 ...
 </SomeElement>
 ```
