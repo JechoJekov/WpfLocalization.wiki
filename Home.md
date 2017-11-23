@@ -1,6 +1,24 @@
 ## Table of contents
 [Introduction](#Introduction)  
-[Getting started](#GettingStarted)  
+[Getting started](#GettingStarted) 
+[Localization](#Localization)  
+* [Cheat sheet](#Localization_CheatSheet)
+* [Basic](#Localization_Basic)
+* [Data types](#Localization_DataTypes)
+* [Setting the current culture](#Localization_ChangeCulture)
+  * [Bindings](#Localization_ChangeCulture_Bindings)
+  * [Events](#Localization_ChangeCulture_Events)
+* [Bindings](#Localization_Bindings)
+* [Templates](#Localization_Templates)
+* [Styles](#Localization_Styles)
+* [Multiple resource files and assemblies](#Localization_LocalizationScope_ResourceManager)
+* [User controls](#Localization_UserControls)
+* [Custom controls](#Localization_CustomControls)
+* [Code-behind](#Localization_CodeBehind)
+* [Mix multiple languages](#Localization_LocalizationScope_Culture)
+* [Multiple UI threads](#Localization_MultipleUIThreads)
+* [Performance](#Localization_Performance)
+* [Change log](#Localization_ChangeLog)
 
 <a name="Introduction"/>
 
@@ -21,9 +39,26 @@ It also support localizing individual libraries which makes it easy to localize 
 
 ## Getting started
 
-Install the [NuGet](https://www.nuget.org/packages/WpfLocalization) package for the WPF projects that you need to localize. Alternatively, compile the source code and add reference to the WpfLocalization.dll assembly.
+Install the [NuGet](https://www.nuget.org/packages/WpfLocalization) package for the WPF projects that need to be localized. Alternatively, compile the source code and add reference to the WpfLocalization.dll assembly.
+
+<a name="Localization"/>
 
 ## Localization
+
+<a name="Localization_CheatSheet"/>
+
+### Cheat sheet
+
+Operation | How to
+--------- | ------
+Localize text | `<TextBlock Text="{Loc Text_HelloWorld}"/>`
+Localize an image | `<Image Source="{Loc Image_CapitalPhoto}"/>`
+Localize a binding | `<TextBlock Text="{Loc Text_HelloUser, Binding={Binding UserName}}"/>`<br/>`<TextBlock Text="{Loc StringFormat='{}{0:d}', Binding={Binding BirthDate}}"/>`
+Set the culture | `LocalizationManager.CurrentCulture = CultureInfo.GetCulture("en-US");`<br/>`LocalizationManager.CurrentUICulture = CultureInfo.GetCulture("en-US");`
+Reference a resource file in the same assembly | `LocalizationScope.ResourceManager="{LocalResourceManager OtherResources}"` (if located in `Properties`/`My Project`)<br/>`LocalizationScope.ResourceManager="{LocalResourceManager <Namespace>.OtherResources}"` (if located elsewhere)
+Reference a resource file in another assembly | `LocalizationScope.ResourceManager={ResourceManager AssemblyName='SomeAssembly', ResourceFile='SomeAssembly.Properties.SomeResources'}`<br/>`{ResourceManager Type={x:Type resnamespace:SomeResources}}`
+
+<a name="Localization_Basic"/>
 
 ### Basic
 
@@ -44,6 +79,8 @@ In the example above `Text_HelloWorld`, `Image_CapitalPhoto` and `Icon_NationalF
 
 The `Loc` extension can be used to localize any dependency or non-dependency property of any dependency object.
 
+<a name="Localization_DataTypes"/>
+
 ### Data types
 
 The `Loc` extension automatically inspects the type of the localized property and converts the resource value if necessary. Text, images, icons, fonts, brushes, numbers, enums, margins, padding, etc. as well as any type there is `TypeConverter` for are supported out of the box. For other, non-standard type you can specify an `IValueConverter` or create and register a `TypeConverter`.
@@ -56,6 +93,8 @@ The `Loc` extension automatically inspects the type of the localized property an
 TypeDescriptor.AddAttributes(typeof(CustomType), new TypeConverterAttribute(typeof(CustomTypeConverter)));
 ```
 
+<a name="Localization_ChangeCulture"/>
+
 ### Setting the current culture
 
 The 'Loc' extension makes use of both the `Thread.CurrentCulture` and the `Thread.CurrentUICulture` properties. As in any .NET application `Thread.CurrentCulture` is used to format dates and numbers while `Thread.CurrentUICulture` specifies the culture of the localized resources (i.e. the current language).
@@ -64,11 +103,13 @@ The 'Loc' extension makes use of both the `Thread.CurrentCulture` and the `Threa
 * Setting the `LocalizationManager.CurrentCulture` and/or `LocalizationManager.CurrentUICulture` properties (in which case all localized properties are updated automatically)
 * Setting `Thread.CurrentCulture` and/or `Thread.CurrentUICulture` and then calling the `LocalizationManager.RefreshValues()` method to update the localized values
 
-Unless you have a specific reason for setting `Thread.CurrentCulture` / `Thread.CurrentUICulture` directly it is recommended to use the `LocalizationManager` properties for simplicity.
+Unless there is a specific reason for setting `Thread.CurrentCulture` / `Thread.CurrentUICulture` directly it is recommended to use the `LocalizationManager` properties for simplicity.
 
 ```C#
 LocalizationManager.CurrentUICulture = CultureInfo.GetCulture("en-US");
 ```
+
+<a name="Localization_ChangeCulture_Bindings"/>
 
 #### Bindings
 
@@ -85,6 +126,7 @@ It is also possible to bind to the `CurrentCulture` and the `CurrentUICulture` p
 
 The `CultureInfo` extension (`CultureInfoExtension` type) can be used in XAML to obtain a reference to a `CultureInfo` instance (`{CultureInfo en-US}` or `<CultureInfo Name="en-US"/>`).
 
+<a name="Localization_ChangeCulture_Events"/>
 
 #### Events
 
@@ -94,8 +136,10 @@ The `LocalizationManager.CurrentCultureChanged` and the `LocalizationManager.Cur
 LocalizationManager.CurrentCulture += ...;
 ```
 
-**CAUTION** `LocalizationManager` keeps strong references to event handlers that subscribe to events. Therefore, if you use the events in a window or control you should unsubscribe when the window is closed / the control is disposed in order to avoid memory leaks.
+**CAUTION** `LocalizationManager` keeps strong references to event handlers that subscribe to events. 
+Therefore, if the events are used in a window or a control the window or control should unsubscribe from the event before it is closed / disposed in order to avoid memory leaks.
 
+<a name="Localization_Bindings"/>
 
 ### Bindings
 
@@ -131,24 +175,153 @@ It is also possible to simply format a date or a number without any localized te
 <TextBlock Text="{Loc StringFormat='{}{0:d}', Binding={Binding BirthDate}}"/>
 ```
 
+<a name="Localization_Templates"/>
 
 ### Templates
 
+// TODO
+
+<a name="Localization_Styles"/>
+
 ### Styles
+
+// TODO
+
+<a name="Localization_LocalizationScope_ResourceManager"/>
 
 ### Multiple resource files and assemblies
 
-### Multiple languages
+By default the `Loc` extension uses the default resource file (`Properties/Resources.resx` in C# and `My Project/Resources.resx` in VB.NET) to access resources. The `LocalizationScope.LocalizationManager` attached property 
+can be used to specify a different resource file located in the same or a different assembly.
 
-### User controls
+The `LocalizationScope` type can be used anywhere in XAML to specify a different resource file to be used for resources.
+
+```XAML
+<SomeElement ... LocalizationScope.ResourceManager="{LocalResourceManager OtherResources}">
+...
+</SomeElement>
+```
+
+The `LocalResourceManager` extension can be used to reference a resource file located in the same assembly. The `ResourceManager` 
+extension can be used to reference a resource file located in another assembly.
+
+```XAML
+<SomeElement ... LocalizationScope.ResourceManager="{ResourceManager AssemblyName='SomeAssembly', ResourceFile='SomeAssembly.Properties.SomeResources'}">
+...
+</SomeElement>
+```
+
+`LocalizationScope` is especially useful when localizing user controls in a library. Please refer to the [Libraries](#Libraries) section for more information.
+
+<a name="Localization_Libraries"/>
+
+### Libraries
+
+Localizing windows and user controls in a library it is convenient to store the resources in the same library. Therefore, by default
+the `Loc` extension uses the default resource file inside the library.
+
+#### Windows
+
+Assuming that the default resource file is used no extra steps are required to localize a `Window` in a library.
+
+#### User controls
+
+For performance reasons localizing a user controls requires setting the `LocalizationScope.ResourceManager` property on the `UserControl` tag.
+To reference the default resource file simply use the `LocalResourceManager` extension without a parameter as in the example below:
+
+```XAML
+<UserControl ... LocalizationScope.ResourceManager="{LocalResourceManager}" ...>
+...
+</UserControl>
+```
+
+<a name="Localization_CustomControls"/>
 
 ### Custom controls
 
+The `Loc` extension can be used in control templates in themes.
+
+```XAML
+<Style TargetType="{x:Type local:SampleCustomControl}">
+  <Setter Property="Template">
+    <Setter.Value>
+      <ControlTemplate TargetType="{x:Type local:SampleCustomControl}">
+        <Border Background="{TemplateBinding Background}"
+            BorderBrush="{TemplateBinding BorderBrush}"
+            BorderThickness="{TemplateBinding BorderThickness}"
+            Padding="{TemplateBinding Padding}">
+          <StackPanel Orientation="Horizontal">
+            <TextBlock Text="{Loc Text_Header}"/>
+            <TextBlock x:Name="labelWelcomeMessage" Margin="5,0,0,0"/>
+            <TextBlock x:Name="labelFooter" Margin="5,0,0,0"/>
+          </StackPanel>
+        </Border>
+      </ControlTemplate>
+    </Setter.Value>
+  </Setter>
+</Style>
+```
+
+Use the `LocalizationScope` type in the control's constructor to specify the resource manager in code-behind.
+
+```C#
+LocalizationScope.SetResourceManager(this, Properties.Resources.ResourceManager);
+```
+
+See the [Code-behind](#Localization_CodeBehind) section for information on how to localize properties in code-behind.
+
+<a name="Localization_CodeBehind"/>
+
 ### Code-behind
+
+Properties can be localized in code-behind by using extension methods exposed by the `LocalizationExtensions` type.
+
+```C#
+var userInfo = new UserInfo(){ ... };
+textTitle.Property(TextBlock.TextProperty).Resource("Text_Title");
+textUserName.Property(TextBlock.TextProperty).ResourceFormat("Text_UserName", new Binding(nameof(userInfo.UserName)){ Source = userInfo });
+textUserBirthDate.Property("Text").Format("{0:d}", new Binding(nameof(userInfo.BirthDate)){ Source = userInfo });
+```
+
+The value passed to the `Property` info can be `DependencyProperty`, `PropertyInfo` or a string (property name).
+
+It is also possible to remove the localization from a property by using the `Remove` method:
+
+```C#
+textUserName.Property(TextBlock.TextProperty).Remove();
+```
+
+<a name="Localization_LocalizationScope_Culture"/>
+
+### Mix multiple languages
+
+In addition to specifying a resource file the `LocalizationScope` type can be used to set the culture of an element
+and its children.
+
+```XAML
+<Grid x:Name="panelInfo" ... LocalizationScope.UICulture="{CultureInfo fr}" ...>
+...
+</Grid>
+```
+```C#
+LocalizationScope.SetUICulture(panelInfo, CultureInfo.GetCulture("fr"));
+```
+
+This can be used to mix multiple languages in the same application, window, user control, etc.
+
+<a name="Localization_MultipleUIThreads"/>
 
 ### Multiple UI threads
 
+// TODO
+
+<a name="Localization_Performance"/>
+
 ### Performance
+
+// TODO
+
+<a name="Localization_ChangeLog"/>
 
 ## Change log
 
