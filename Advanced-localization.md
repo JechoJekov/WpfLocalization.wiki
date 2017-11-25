@@ -1,5 +1,3 @@
-## Advanced localization
-
 * [Callbacks](#Callbacks)
 * [Templates](#Templates)
 * [Styles](#Styles)
