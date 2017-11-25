@@ -1,5 +1,3 @@
-### Cheat sheet
-
 ###### Installation
 Install the [NuGet](https://www.nuget.org/packages/WpfLocalization) package for the WPF projects that need to be 
 localized. Alternatively, compile the source code and add reference to the WpfLocalization.dll assembly.
