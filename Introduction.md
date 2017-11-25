@@ -1,5 +1,3 @@
-## Introduction
-
 This project provides a simple, yet powerful and feature-rich way to localize a WPF application. 
 It is focused on simplicity and easy-of-use and is an alternative to the WPF localization method provided by Microsoft.
 
