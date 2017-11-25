@@ -12,3 +12,5 @@ distribute them.
 * .NET Framework 4.0 or later 
 * Supports XAML Designer in Visual Studio 2013/2015/2017. Should work but not tested with other versions of
   Visual Studio or Expression Blend.
+
+**Next:** [Basic localization](../Basic-localization)
