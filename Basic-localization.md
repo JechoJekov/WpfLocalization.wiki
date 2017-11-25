@@ -161,3 +161,5 @@ LocalizationManager.CurrentCulture += ...;
 
 **CAUTION** `LocalizationManager` keeps strong references to event handlers that subscribe to events. 
 Therefore, if the events are used in a window or a control the window or control should unsubscribe from the event before it is closed / disposed in order to avoid memory leaks.
+
+**Next:** [Advanced localization](../Advanced-Localization)
