@@ -1,5 +1,3 @@
-## Basic localization
-
 * [Getting started](#GettingStarted)  
 * [Text & images](#Text)
 * [Data types](#DataTypes)
