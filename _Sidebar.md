@@ -1,4 +1,4 @@
-[[Table of contents|.]]  
+[[Table of contents|Home]]  
 [[Introduction]]  
 [[Getting started]]  
 [[Cheat sheet]]   
