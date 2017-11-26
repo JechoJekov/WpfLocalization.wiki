@@ -1,9 +1,9 @@
-[Introduction](Introduction)  
-Localization
-
-* [Cheat sheet](Cheat-sheet)
-* [Basic](Basic-localization)
-* [Advanced](Advanced-localization)
-* [Performance](Performance)
-
-[Change log](Change-Log)
+[[Table of contents|.]]  
+[[Introduction]]  
+[[Getting started]]  
+[[Cheat sheet]]   
+[[Basic localization]]  
+[[Advanced localization]]  
+[[Demo project]]  
+[[Performance]]  
+[[Change log]]  
