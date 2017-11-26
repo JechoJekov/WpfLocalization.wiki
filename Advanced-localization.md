@@ -259,4 +259,4 @@ Raised when the culture is changed by using some of the properties above.
 
 Spawns a new UI thread and automatically sets the culture of the thread to the global culture.
 
-**Next:** [[Cheat sheet]]
+**Next:** [[Demo project]]
