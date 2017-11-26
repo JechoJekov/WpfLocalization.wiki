@@ -1,16 +1,16 @@
 ## Table of contents
-[Introduction](Introduction)  
-[Getting started](Getting-Started)  
-[Cheat sheet](Cheat-Sheet)  
-[Basic localization](Basic-Localization)
+[[Introduction]]  
+[[Getting started]]  
+[[Cheat sheet]]   
+[[Basic localization]]  
 
-* [Text & images](../Basic-Localization#Text)
-  * [Missing resources](../Basic-Localization#Text_MissingResources)
-* [Data types](../Basic-Localization#DataTypes)
-* [Bindings](../Basic-Localization#Bindings)
-* [Setting the current culture](../Basic-Localization#ChangeCulture)
-  * [Binding to culture properties in XAML](../Basic-Localization#ChangeCulture_Bindings)
-  * [\*CultureChanged events](../Basic-Localization#ChangeCulture_Events)
+* [[Text & images|Basic-Localization#Text]]
+  * [[Missing resources|Basic-Localization#Text_MissingResources]]
+* [[Data types|Basic-Localization#DataTypes]]
+* [[Bindings|Basic-Localization#Bindings]]
+* [[Setting the current culture|Basic-Localization#ChangeCulture]]
+  * [[Binding to culture properties in XAML|Basic-Localization#ChangeCulture_Bindings]]
+  * [[\*CultureChanged events|Basic-Localization#ChangeCulture_Events]]
 
 [Advanced localization](Advanced-Localization)
 
