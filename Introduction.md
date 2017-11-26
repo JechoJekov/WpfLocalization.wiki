@@ -13,4 +13,4 @@ distribute them.
 * Supports XAML Designer in Visual Studio 2013/2015/2017. Should work but not tested with other versions of
   Visual Studio or Expression Blend.
 
-**Next:** [Getting started](../Getting-Started)
+**Next:** [[Getting started|Getting-Started]]
