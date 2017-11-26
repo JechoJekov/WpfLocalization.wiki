@@ -1,4 +1,3 @@
-## Table of contents
 [[Introduction]]  
 [[Getting started]]  
 [[Cheat sheet]]   
@@ -11,6 +10,7 @@
 * [[Setting the current culture|Basic-Localization#ChangeCulture]]
   * [[Binding to culture properties in XAML|Basic-Localization#ChangeCulture_Bindings]]
   * [[\*CultureChanged events|Basic-Localization#ChangeCulture_Events]]
+* [[Design-time preview|Basic-Localization#DesignTimePreview]]
 
 [[Advanced localization]]
 
