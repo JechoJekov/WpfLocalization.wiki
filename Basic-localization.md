@@ -1,4 +1,3 @@
-* [Getting started](../Basic-Localization#GettingStarted)  
 * [Text & images](../Basic-Localization#Text)
   * [Missing resources](../Basic-Localization#Text_MissingResources)
 * [Data types](../Basic-Localization#DataTypes)
