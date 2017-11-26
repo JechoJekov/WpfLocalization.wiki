@@ -11,6 +11,8 @@
 * [[Mix multiple languages|Advanced-Localization#LocalizationScope_Culture]]
 * [[Multiple UI threads|Advanced-Localization#MultipleUIThreads]]
 
+<a name="Callbacks"/>
+
 ### Callbacks
 
 The `Loc` extension supports advanced scenarios, for example, when a localized value is calculated. For example,
