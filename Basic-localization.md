@@ -161,4 +161,4 @@ LocalizationManager.CurrentUICulture += ...;
 Therefore, if a window or a user control subscribe to an event it should unsubscribe from it before the 
 it is closed/disposed in order to avoid memory leaks.
 
-**Next:** [Advanced localization](../Advanced-Localization)
+**Next:** [[Advanced localization|Advanced-Localization]]
