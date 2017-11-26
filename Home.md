@@ -12,20 +12,21 @@
   * [[Binding to culture properties in XAML|Basic-Localization#ChangeCulture_Bindings]]
   * [[\*CultureChanged events|Basic-Localization#ChangeCulture_Events]]
 
-[Advanced localization](Advanced-Localization)
+[[Advanced localization]]
 
-* [Callbacks](Advanced-Localization#Callbacks)
-* [Templates](Advanced-Localization#Templates)
-* [Styles](Advanced-Localization#Styles)
-* [Multiple resource files and assemblies](Advanced-Localization#LocalizationScope_ResourceManager)
-* [Libraries](Advanced-Localization#Libraries)
-  * [Windows](Advanced-Localization#Libraries_Windows)
-  * [User controls](Advanced-Localization#Libraries_UserControls)
-  * [Custom controls](Advanced-Localization#Libraries_CustomControls)
-* [Code-behind](Advanced-Localization#CodeBehind)
-* [Mix multiple languages](Advanced-Localization#LocalizationScope_Culture)
-* [Multiple UI threads](Advanced-Localization#MultipleUIThreads)
+* [[Callbacks|Advanced-Localization#Callbacks]]
+* [[Templates|Advanced-Localization#Templates]]
+* [[Style setters|Advanced-Localization#Styles]]
+* [[Multiple resource files and assemblies|Advanced-Localization#LocalizationScope_ResourceManager]]
+* [[User controls|Advanced-Localization#UserControls]]
+* [[Custom controls|Advanced-Localization#CustomControls]]
+* [[Libraries|Advanced-Localization#Libraries]]
+  * [[User controls|Advanced-Localization#Libraries_UserControls]]
+  * [[Custom controls|Advanced-Localization#Libraries_CustomControls]]
+* [[Code-behind|Advanced-Localization#CodeBehind]]
+* [[Mix multiple languages|Advanced-Localization#LocalizationScope_Culture]]
+* [[Multiple UI threads|Advanced-Localization#MultipleUIThreads]]
 
-[Demo project](Demo)  
-[Performance](Performance)  
-[Change log](Change-Log)  
+[[Demo project]]  
+[[Performance]]  
+[[Change log]]  
