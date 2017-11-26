@@ -1,18 +1,11 @@
-* [Getting started](#GettingStarted)  
-* [Text & images](#Text)
-  * [Missing resources](#Text_MissingResources)
-* [Data types](#DataTypes)
-* [Bindings](#Bindings)
-* [Setting the current culture](#ChangeCulture)
-  * [Binding to culture properties in XAML](#ChangeCulture_Bindings)
-  * [\*CultureChanged events](#ChangeCulture_Events)
-
-<a name="GettingStarted"/>
-
-### Getting started
-
-Install the [WpfLocalization NuGet](https://www.nuget.org/packages/WpfLocalization) package for the WPF projects that need to be 
-localized. Alternatively, compile the source code and add reference to the WpfLocalization.dll assembly.
+* [Getting started](../Basic-Localization#GettingStarted)  
+* [Text & images](../Basic-Localization#Text)
+  * [Missing resources](../Basic-Localization#Text_MissingResources)
+* [Data types](../Basic-Localization#DataTypes)
+* [Bindings](../Basic-Localization#Bindings)
+* [Setting the current culture](../Basic-Localization#ChangeCulture)
+  * [Binding to culture properties in XAML](../Basic-Localization#ChangeCulture_Bindings)
+  * [\*CultureChanged events](../Basic-Localization#ChangeCulture_Events)
 
 <a name="Text"/>
 
