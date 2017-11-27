@@ -8,6 +8,7 @@
   * [[User controls|Advanced-Localization#Libraries_UserControls]]
   * [[Custom controls|Advanced-Localization#Libraries_CustomControls]]
 * [[Code-behind|Advanced-Localization#CodeBehind]]
+  * [[Accessing localized resources directly|Advanced-Localization#GetResource]]
 * [[Mix multiple languages|Advanced-Localization#LocalizationScope_Culture]]
 * [[Multiple UI threads|Advanced-Localization#MultipleUIThreads]]
 
@@ -88,16 +89,15 @@ The `ResourceManager` extension can be used to reference a resource file located
 </SomeElement>
 ```
 
-The `LocalResourceManager` extension can be used to reference a resource file located in the same assembly.
-
-```XAML
-<SomeElement ... LocalizationScope.ResourceManager="{LocalResourceManager OtherResources}" ...>
-...
-</SomeElement>
-```
+The value of `ResourceFile` can be either a full path to the file (e.g. `SomeAssembly.Properties.SomeResources`) or a partial path (e.g. `SomeResources`)
+in which case the extension assumes the resource file is located in the `Properties`/`My Project` folder.
 
 `LocalizationScope.ResourceManager` can be applied on any element and will affect the localization of the element
 and its descendants.
+
+**CAUTION** Specifying an invalid assembly name or an invalid resource file path causes an error at design-time and at runtime.
+The reason for this is that since the neutral culture of a resource file is stored in the main assembly typically such errors 
+are caused by misspelling assembly or resource file name.
 
 <a name="UserControls"/>
 
@@ -218,6 +218,29 @@ It is also possible to remove the localization from a property by using the `Rem
 
 ```C#
 textUserName.Property(TextBlock.TextProperty).Remove();
+```
+
+<a name="GetResource"/>
+
+#### Accessing localized resources directly
+
+Localized resources can be loaded directly in code-behind by simply using the corresponding class generated
+by Visual Studio. For example,
+
+```C#
+var text = Properties.Resources.Text_HelloWorld;
+```
+
+However, this approach does not take into an account cases when the culture of an element is affected
+by the `LocalizationScope.UICulture` attached property. To load a resource within the scope of a
+particular element (respecting `LocalizationScope.UICulture` and `LocalizationScope.ResourceManager`)
+use the `GetResource` attached method:
+
+```C#
+var text = someElement.GetResource("Text_HelloWorld");
+```
+```C#
+var text = someElement.GetResource(nameof(Properties.Resources.Text_HelloWorld));
 ```
 
 <a name="LocalizationScope_Culture"/>
